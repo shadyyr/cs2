@@ -13,5 +13,20 @@ public class Main {
         int T = -1; //num of points in game card
         Scanner myScan = new Scanner(System.in);
 
+        //find number of test cases
+        k = myScan.nextInt();
+        myScan.nextLine(); //grabs '\n'
+
+        //parse through test case line 1
+        sorted_status = myScan.nextInt();
+        n = myScan.nextInt();
+        myScan.nextLine(); //grabs '\n'
+
+        //parse through test case line 2
+        T = myScan.nextInt();
+
+        //[DELETE LATER!!] check values to see if scanner is working
+        System.out.println(k + " " + sorted_status + " " + n);
+
     }
 }
