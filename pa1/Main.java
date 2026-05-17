@@ -18,19 +18,28 @@ public class Main {
         myScan.nextLine(); //grabs '\n'
 
         //parse through each test case, each test case has two lines
-        for(int i = 2*k; i != 0; i-= 2){
-            //parse through test case line 1
+        for(int i = 2*k; i != 0; i -= 2){
+            //parse through first two integers from test case line 1
             sorted_status = myScan.nextInt();
             n = myScan.nextInt();
-            myScan.nextLine(); //grabs '\n'
+
+            //create an array of size n, fill it up with the rest of the integers from case line 1
+            int A[] = new int[n];
+            for(int j = -n; j != 0; j++){
+                A[j+n] = myScan.nextInt();
+            }
+            myScan.nextLine(); //end of case line 1, so grab '\n'
 
             //parse through test case line 2
             T = myScan.nextInt();
-            myScan.nextLine(); //grabs '\n'
+            myScan.nextLine(); //end of case line 2, so grab '\n'
 
             //[DEBUG] check values to see if scanner is working
             System.out.println(k + " " + sorted_status + " " + n + " " + T);
+            for (int g: A){
+                System.out.print(g);
+            }
         }
-
+        
     }
 }
