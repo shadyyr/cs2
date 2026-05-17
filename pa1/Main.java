@@ -17,16 +17,20 @@ public class Main {
         k = myScan.nextInt();
         myScan.nextLine(); //grabs '\n'
 
-        //parse through test case line 1
-        sorted_status = myScan.nextInt();
-        n = myScan.nextInt();
-        myScan.nextLine(); //grabs '\n'
+        //parse through each test case, each test case has two lines
+        for(int i = 2*k; i != 0; i-= 2){
+            //parse through test case line 1
+            sorted_status = myScan.nextInt();
+            n = myScan.nextInt();
+            myScan.nextLine(); //grabs '\n'
 
-        //parse through test case line 2
-        T = myScan.nextInt();
+            //parse through test case line 2
+            T = myScan.nextInt();
+            myScan.nextLine(); //grabs '\n'
 
-        //[DELETE LATER!!] check values to see if scanner is working
-        System.out.println(k + " " + sorted_status + " " + n);
+            //[DEBUG] check values to see if scanner is working
+            System.out.println(k + " " + sorted_status + " " + n + " " + T);
+        }
 
     }
 }
