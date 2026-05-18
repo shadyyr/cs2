@@ -40,17 +40,17 @@ public class Main {
             Pair output = new Pair();
 
             //determine whether to use sorted or unsorted method
-            if(sorted_status == 0){         //sorted method
+            if(sorted_status == 1){         //sorted method
                 output = getCandidatePair(A, T);
             }
-            else if(sorted_status == 1){    //unsorted method
-                //unsorted method
+            else if(sorted_status == 0){    //unsorted method
+                output = getCandidatePairUnsorted(A, T);
             }
 
             //[DEBUG] check values to see if scanner is working
-            System.out.println("debug: (" + output.getNum_1() + ", " + output.getNum_2() + ")");
-            System.out.println("debug: " + k + " " + sorted_status + " " + n + " " + T);
-            System.out.print("debug: ");
+            System.out.println("pair debug: (" + output.getNum_1() + ", " + output.getNum_2() + ")");
+            System.out.println("variables debug: " + k + " " + sorted_status + " " + n + " " + T);
+            System.out.print("array debug: ");
             for (int g: A){
                 System.out.print(g);
             }
@@ -60,6 +60,7 @@ public class Main {
 
     //find pair in sorted array
     public static Pair getCandidatePair(int A[], int target){
+        //pair object, will return at the end
         Pair pair = new Pair();
 
         //initialize two trackers
@@ -99,7 +100,30 @@ public class Main {
         }
 
         return pair;
-    } 
+    }
+
+    //find pair in unsorted array
+    public static Pair getCandidatePairUnsorted(int A[], int target){
+        //pair object, will return at the end
+        Pair pair = new Pair();
+
+        //create a new hashmap and put all values from A[] into it
+        HashMap<Integer, Integer> A_hash = new HashMap<>();
+        for(int i = 0; i < A.length; i++){
+            A_hash.put(i, A[i]);
+        }
+
+        
+
+        //debug
+        System.out.print("hash debug: ");
+        for(int i = 0; i < A.length; i++){
+            System.out.print(A_hash.get(i));
+        }
+        System.out.println();
+        
+        return pair;
+    }
 }
 
 class Pair{
