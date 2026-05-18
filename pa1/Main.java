@@ -36,9 +36,12 @@ public class Main {
             T = myScan.nextInt();
             myScan.nextLine(); //end of case line 2, so grab '\n'
 
+            //Pair object, will hold the output of the getCandidatePair methods
+            Pair output = new Pair();
+
             //determine whether to use sorted or unsorted method
             if(sorted_status == 0){         //sorted method
-                Pair output = getCandidatePair(A, T);
+                output = getCandidatePair(A, T);
             }
             else if(sorted_status == 1){    //unsorted method
                 //unsorted method
