@@ -59,14 +59,14 @@ public class Main {
     }
 
     //find pair in sorted array
-    static Pair getCandidatePair(int A[], int target){
+    public static Pair getCandidatePair(int A[], int target){
         Pair pair = new Pair();
 
         //initialize two trackers
-        int i = 0, j = (A.length / 2); //i is at the start of the list, j is at the the midpoint of the list
+        int i = 0, j = (A.length - 1); //i is at the start of the list, j is at the end of the list
 
         //go through entire array
-        while((i < A.length) && (j < A.length)){
+        while((i < A.length) && (j > -1)){
 
             //skip if theyre at the same index
             if(i == j){
@@ -74,13 +74,13 @@ public class Main {
                 continue;
             }
             
-            //no pair match found, decide which index to increment
+            //no pair match found, decide which tracker to move
             if(A[i] + A[j] != target){
                 if(A[i] < A[j]){
                     i++;
                 }
                 else{
-                    j++;
+                    j--;
                 }
             }
 
@@ -93,13 +93,13 @@ public class Main {
         }
 
         //went through entire array and didn't find a match, then pair == (0, 0)
-        if ((i == A.length || j == A.length) && (pair.getNum_1() == -1)){
+        if ((i == A.length || j == -1) && (pair.getNum_1() == -1)){
             pair.setNum_1(0);
             pair.setNum_2(0);
         }
 
         return pair;
-    }   
+    } 
 }
 
 class Pair{
