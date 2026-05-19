@@ -47,7 +47,7 @@ public class Main {
                 output = getCandidatePairUnsorted(A, T);
             }
 
-            //[DEBUG] check values to see if scanner is working
+            //[DEBUG]
             System.out.println("pair debug: (" + output.getNum_1() + ", " + output.getNum_2() + ")");
             System.out.println("variables debug: " + k + " " + sorted_status + " " + n + " " + T);
             System.out.print("array debug: ");
@@ -68,13 +68,11 @@ public class Main {
 
         //go through entire array
         while((i < A.length) && (j > -1)){
-
             //skip if theyre at the same index
             if(i == j){
                 i++;
                 continue;
             }
-            
             //no pair match found, decide which tracker to move
             if(A[i] + A[j] != target){
                 if(A[i] < A[j]){
@@ -84,12 +82,11 @@ public class Main {
                     j--;
                 }
             }
-
             //pair match found, use class Pair setters to put values into Pair object
             else{
                 pair.setNum_1(A[i]);
                 pair.setNum_2(A[j]);
-                break;
+                break;  //dont need to check anymore values
             }
         }
 
@@ -113,9 +110,25 @@ public class Main {
             A_hash.put(i, A[i]);
         }
 
-        
+        //go through entire hashmap
+        for(int i = 0; i < A_hash.size(); i++){
+            //given the num at current index, find the num (complement) needed to equal target
+            int complement = target - A_hash.get(i);
+            //complement found within hashmap
+            if(A_hash.containsValue(complement)){
+                pair.setNum_1(A_hash.get(i));
+                pair.setNum_2(complement);
+                break;  //dont need to check anymore values
+            }
+        }
 
-        //debug
+        //went through entire hashmap and didn't find a match, then pair == (0, 0)
+        if(pair.getNum_1() == -1){
+            pair.setNum_1(0);
+            pair.setNum_2(0);
+        }
+
+        //[DEBUG]
         System.out.print("hash debug: ");
         for(int i = 0; i < A.length; i++){
             System.out.print(A_hash.get(i));
