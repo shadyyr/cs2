@@ -5,58 +5,101 @@ This program is written by: Shade Rahman */
 import java.util.*;
 
 public class Main {
+    private static final Scanner myScan = new Scanner(System.in);
     public static void main(String args[]){
         //variable initializations
         int k = -1; //num of test cases
         int sorted_status = -1;
         int n = -1; //size of array
         int T = -1; //num of points in game card
-        Scanner myScan = new Scanner(System.in);
 
         //find number of test cases
         k = myScan.nextInt();
         myScan.nextLine(); //grabs '\n'
 
-        //parse through each test case, each test case has two lines
-        for(int i = 2*k; i != 0; i -= 2){
-            //parse through first two integers from test case line 1
-            sorted_status = myScan.nextInt();
-            n = myScan.nextInt();
-
-            //create an array of size n
-            int A[] = new int[n];
-
-            //fill up the array with the rest of the integers from case line 1
-            for(int j = -n; j != 0; j++){
-                A[j+n] = myScan.nextInt();
-            }
-            myScan.nextLine(); //end of case line 1, so grab '\n'
-
-            //parse through the last integer from test case line 2
-            T = myScan.nextInt();
-            myScan.nextLine(); //end of case line 2, so grab '\n'
-
-            //Pair object, will hold the output of the getCandidatePair methods
-            Pair output = new Pair();
-
-            //determine whether to use sorted or unsorted method
-            if(sorted_status == 1){         //sorted method
-                output = getCandidatePair(A, T);
-            }
-            else if(sorted_status == 0){    //unsorted method
-                output = getCandidatePairUnsorted(A, T);
-            }
-
-            //[DEBUG]
-            System.out.println("pair debug: (" + output.getNum_1() + ", " + output.getNum_2() + ")");
-            System.out.println("variables debug: " + k + " " + sorted_status + " " + n + " " + T);
-            System.out.print("array debug: ");
-            for (int g: A){
-                System.out.print(g);
-            }
+        Pair test_cases[] = new Pair[k];    //this array holds the output that each test case gets
+        //find the pair for each test case we have
+        for(int i = 0; i < k; i++){
+            test_cases[i] = findPair(sorted_status, n, T);
         }
 
+        //print output
+        int test_case_counter = 1;
+        for(Pair i : test_cases){
+            System.out.print("Test case#" + test_case_counter + ": ");
+
+            //pair (0, 0)
+            if((i.getNum_1() == 0) && (i.getNum_2() == 0)){
+                System.out.println("No way you can spend exactly " + i.getT() + " points.");
+            }
+            //any other valid pair
+            else{
+                System.out.println("Spend " + i.getT() + " points by playing the games with " + i.getNum_1() + " points and " + i.getNum_2() + " points.");
+            }
+            test_case_counter++;
+        }
+
+        /*
+        //output message
+        int test_case_counter = 1;
+        System.out.print("Test case#" + test_case_counter + ": ");
+        //no valid pairs
+        if((output.getNum_1() == 0) && (output.getNum_2() == 0)){
+            System.out.println("No way you can spend exactly " + T + "points.");
+        }
+        //valid pair found
+        else{
+            System.out.println("Spend " + T + " points by playing games with " + output.getNum_1() + " points and " + output.getNum_2() + " points.");
+        }
+
+        /*
+        //[DEBUG]
+        System.out.println("pair debug: (" + output.getNum_1() + ", " + output.getNum_2() + ")");
+        System.out.println("variables debug: " + k + " " + sorted_status + " " + n + " " + T);
+        System.out.print("array debug: ");
+        for (int g: A){
+            System.out.print(g);
+        }
+        */
     }
+    
+    public static Pair findPair(int sorted_status, int n, int T){
+        //parse through first two integers from test case line 1
+        sorted_status = myScan.nextInt();
+        n = myScan.nextInt();
+
+        //create an array of size n
+        int A[] = new int[n];
+
+        //fill up the array with the rest of the integers from case line 1
+        for(int j = -n; j != 0; j++){
+            A[j+n] = myScan.nextInt();
+        }
+        myScan.nextLine();  //end of case line 1, so grab '\n'
+
+        //parse through test case line 2
+        T = myScan.nextInt();
+        myScan.nextLine();  //end of case line 2, so grab '\n'
+
+        //Pair object, will hold the output of the getCandidatePair methods
+        Pair output = new Pair();
+
+        //start finding pair
+        //determine whether to use sorted or unsorted method, store in output variable
+        if(sorted_status == 1){         //sorted method
+            output = getCandidatePair(A, T);
+        }
+        else if(sorted_status == 0){    //unsorted method
+            output = getCandidatePairUnsorted(A, T);
+        }
+
+        output.setSorted_status(sorted_status);
+        output.setN(n);
+        output.setT(T);
+
+        return output;
+    }
+
 
     //find pair in sorted array
     public static Pair getCandidatePair(int A[], int target){
@@ -128,12 +171,14 @@ public class Main {
             pair.setNum_2(0);
         }
 
+        /*
         //[DEBUG]
         System.out.print("hash debug: ");
         for(int i = 0; i < A.length; i++){
             System.out.print(A_hash.get(i));
         }
         System.out.println();
+        */
         
         return pair;
     }
@@ -143,6 +188,9 @@ class Pair{
     //variable initializations
     private int num_1;
     private int num_2;
+    private int sorted_status;
+    private int n;
+    private int T;
 
     //getters and setters
     public int getNum_1() {
@@ -159,6 +207,30 @@ class Pair{
 
     public void setNum_2(int num_2) {
         this.num_2 = num_2;
+    }
+    
+    public int getSorted_status() {
+        return sorted_status;
+    }
+
+    public void setSorted_status(int sorted_status) {
+        this.sorted_status = sorted_status;
+    }
+
+    public int getN() {
+        return n;
+    }
+
+    public void setN(int n) {
+        this.n = n;
+    }
+
+    public int getT() {
+        return T;
+    }
+
+    public void setT(int t) {
+        this.T = t;
     }
 
     //constructors
