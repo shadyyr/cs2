@@ -93,6 +93,11 @@ public class Main {
             output = getCandidatePairUnsorted(A, T);
         }
 
+        //make sure num_1 < num_2
+        if(output.getNum_1() > output.getNum_2()){
+            output = swapNums(output);
+        }
+
         output.setSorted_status(sorted_status);
         output.setN(n);
         output.setT(T);
@@ -100,6 +105,12 @@ public class Main {
         return output;
     }
 
+    public static Pair swapNums(Pair i){
+        int temp = i.getNum_1();
+        i.setNum_1(i.getNum_2());
+        i.setNum_2(temp);
+        return i;
+    }
 
     //find pair in sorted array
     public static Pair getCandidatePair(int A[], int target){
