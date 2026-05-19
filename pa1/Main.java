@@ -15,7 +15,10 @@ public class Main {
 
         //find number of test cases
         k = myScan.nextInt();
-        myScan.nextLine(); //grabs '\n'
+        //grabs '\n'
+        if(myScan.hasNextLine()){
+            myScan.nextLine();
+        }
 
         Pair test_cases[] = new Pair[k];    //this array holds the output that each test case gets
         //find the pair for each test case we have
@@ -53,11 +56,17 @@ public class Main {
         for(int j = -n; j != 0; j++){
             A[j+n] = myScan.nextInt();
         }
-        myScan.nextLine();  //end of case line 1, so grab '\n'
+        //end of case line 1, so grab '\n'
+        if(myScan.hasNextLine()){
+            myScan.nextLine();
+        }
 
         //parse through test case line 2
         T = myScan.nextInt();
-        myScan.nextLine();  //end of case line 2, so grab '\n'
+        //end of case line 2, so grab '\n'
+        if(myScan.hasNextLine()){
+            myScan.nextLine();
+        }
 
         //Pair object, will hold the output of the getCandidatePair methods
         Pair output = new Pair();
