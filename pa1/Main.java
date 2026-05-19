@@ -110,7 +110,7 @@ public class Main {
         int i = 0, j = (A.length - 1); //i is at the start of the list, j is at the end of the list
 
         //go through entire array
-        while((i < A.length) && (j > -1)){
+        while(i < j){
             //skip if theyre at the same index
             if(i == j){
                 i++;
@@ -118,9 +118,11 @@ public class Main {
             }
             //no pair match found, decide which tracker to move
             if(A[i] + A[j] != target){
-                if(A[i] < A[j]){
+                //increase sum to get closer to target
+                if(A[i] + A[j] < target){
                     i++;
                 }
+                //decrease sum to get closer to target
                 else{
                     j--;
                 }
