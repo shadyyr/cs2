@@ -105,6 +105,7 @@ public class Main {
         return output;
     }
 
+    //swap num_1 and num_2 in a pair
     public static Pair swapNums(Pair i){
         int temp = i.getNum_1();
         i.setNum_1(i.getNum_2());
