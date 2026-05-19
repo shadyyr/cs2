@@ -38,29 +38,6 @@ public class Main {
             }
             test_case_counter++;
         }
-
-        /*
-        //output message
-        int test_case_counter = 1;
-        System.out.print("Test case#" + test_case_counter + ": ");
-        //no valid pairs
-        if((output.getNum_1() == 0) && (output.getNum_2() == 0)){
-            System.out.println("No way you can spend exactly " + T + "points.");
-        }
-        //valid pair found
-        else{
-            System.out.println("Spend " + T + " points by playing games with " + output.getNum_1() + " points and " + output.getNum_2() + " points.");
-        }
-
-        /*
-        //[DEBUG]
-        System.out.println("pair debug: (" + output.getNum_1() + ", " + output.getNum_2() + ")");
-        System.out.println("variables debug: " + k + " " + sorted_status + " " + n + " " + T);
-        System.out.print("array debug: ");
-        for (int g: A){
-            System.out.print(g);
-        }
-        */
     }
     
     public static Pair findPair(int sorted_status, int n, int T){
@@ -184,15 +161,6 @@ public class Main {
             pair.setNum_1(0);
             pair.setNum_2(0);
         }
-
-        /*
-        //[DEBUG]
-        System.out.print("hash debug: ");
-        for(int i = 0; i < A.length; i++){
-            System.out.print(A_hash.get(i));
-        }
-        System.out.println();
-        */
         
         return pair;
     }
