@@ -40,6 +40,7 @@ public class Main {
         }
     }
     
+    //method to find a pair using info that is to be given to us by the user (sorted status, length of array, target)
     public static Pair findPair(int sorted_status, int n, int T){
         //parse through first two integers from test case line 1
         sorted_status = myScan.nextInt();
@@ -75,6 +76,7 @@ public class Main {
             output = swapNums(output);
         }
 
+        //put all of our test case's info into output object
         output.setSorted_status(sorted_status);
         output.setN(n);
         output.setT(T);
@@ -82,7 +84,7 @@ public class Main {
         return output;
     }
 
-    //swap num_1 and num_2 in a pair
+    //method to swap num_1 and num_2 in a pair
     public static Pair swapNums(Pair i){
         int temp = i.getNum_1();
         i.setNum_1(i.getNum_2());
@@ -90,7 +92,7 @@ public class Main {
         return i;
     }
 
-    //find pair in sorted array
+    //method to find pair in sorted array
     public static Pair getCandidatePair(int A[], int target){
         //pair object, will return at the end
         Pair pair = new Pair();
@@ -125,7 +127,7 @@ public class Main {
         }
 
         //went through entire array and didn't find a match, then pair == (0, 0)
-        if ((i == A.length || j == -1) && (pair.getNum_1() == -1)){
+        if (pair.getNum_1() == -1){
             pair.setNum_1(0);
             pair.setNum_2(0);
         }
@@ -133,7 +135,7 @@ public class Main {
         return pair;
     }
 
-    //find pair in unsorted array
+    //method to find pair in unsorted array
     public static Pair getCandidatePairUnsorted(int A[], int target){
         //pair object, will return at the end
         Pair pair = new Pair();
@@ -166,6 +168,7 @@ public class Main {
     }
 }
 
+//holds all info relevant to a pair/its test case
 class Pair{
     //variable initializations
     private int num_1;
@@ -219,10 +222,5 @@ class Pair{
     public Pair(){
         num_1 = -1;
         num_2 = -1;
-    }
-
-    public Pair(int num_1, int num_2){
-        this.num_1 = num_1;
-        this.num_2 = num_2;
     }
 }
