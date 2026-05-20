@@ -149,25 +149,26 @@ public class Main {
         //pair object, will return at the end
         Pair pair = new Pair();
 
-        //create a new hashmap and put all values from A[] into it
-        HashMap<Integer, Integer> A_hash = new HashMap<>();
-        for(int i = 0; i < A.length; i++){
-            A_hash.put(i, A[i]);
-        }
+        //create a new hashset
+        HashSet<Integer> A_hash = new HashSet<Integer>();
 
-        //go through entire hashmap
-        for(int i = 0; i < A_hash.size(); i++){
+        //go through entire array
+        for(int i = 0; i < A.length; i++){
             //given the num at current index, find the num (complement) needed to equal target
-            int complement = target - A_hash.get(i);
-            //complement found within hashmap
-            if(A_hash.containsValue(complement)){
-                pair.setNum_1(A_hash.get(i));
+            int complement = target - A[i];
+            //complement found in hashset
+            if(A_hash.contains(complement)){
+                pair.setNum_1(A[i]);
                 pair.setNum_2(complement);
                 break;  //dont need to check anymore values
             }
+            //complement not found in hashset, add current num to hashset so we can compare this value to other values later
+            else{
+                A_hash.add(A[i]);
+            }
         }
 
-        //went through entire hashmap and didn't find a match, then pair == (0, 0)
+        //went through entire hashset and didn't find a match, then pair == (0, 0)
         if(pair.getNum_1() == -1){
             pair.setNum_1(0);
             pair.setNum_2(0);
