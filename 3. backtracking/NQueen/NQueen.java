@@ -50,10 +50,7 @@ boolean isSafe(int board[][], int x, int y)
 Queen problem */
 boolean solveNQUtil(int N, int r, int board[][])
 {
-  
-  
-  
-  
+    
 }
 
 
