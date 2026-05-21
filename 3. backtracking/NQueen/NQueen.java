@@ -1,3 +1,4 @@
+
 class NQueen {
     public static int N = 8;
     /* A utility function to print solution */

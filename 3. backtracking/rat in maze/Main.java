@@ -1,4 +1,5 @@
- public class ratInMaze {
+ 
+ public class Main {
  
     // Size of the maze
     static int N;
@@ -20,7 +21,11 @@
     boolean isSafe(int maze[][], int x, int y)
     { 
 	//to be done in the class
-          
+        if(x >= 0 && x < N && y >= 0 && y < N && maze[x][y] == 1){
+            return true;
+        }
+        
+        return false;
     }
      
     boolean solveMaze(int maze[][])
@@ -39,8 +44,26 @@
     problem */
     boolean solveMazeUtil(int maze[][], int x, int y, int sol[][]) 
     { //to do in the class
-      
-    
+        if(x == N-1 && y == N-1){
+            sol[x][y] = 1;
+            return true;
+        }
+
+        //write the optimization later above
+
+        if(isSafe(maze, x, y) == true){
+            sol[x][y] = 1;
+            if(solveMazeUtil(maze, x+1, y, sol) == true){
+                return true;
+            }
+            if(solveMazeUtil(maze, x, y+1, sol) == true){
+                return true;
+            }
+            sol[x][y] = 0;
+            return false;
+        }
+        return false;
+
     } 
 
  
