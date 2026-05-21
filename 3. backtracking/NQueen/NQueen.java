@@ -1,5 +1,5 @@
 
-class NQueen {
+class Main {
     public static int N = 8;
     /* A utility function to print solution */
     
@@ -30,7 +30,19 @@ void printSolution(int board[][])
 /* check to see if it is save to put the queen in x,y position */
 boolean isSafe(int board[][], int x, int y)
 {
- 
+  int XminusY = x - y;
+  int XplusY = x + y;
+
+  for(int i = 0; i < N; i++){
+    for(int j = 0; j < N; j++){
+      if(i == x || j == y ||(i-j) == XminusY || (i+j) == XplusY){
+        if(board[i][j] == 1){
+          return false;
+        }
+      }
+    }
+  }
+  return true;
   
 }
 
