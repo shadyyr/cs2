@@ -49,6 +49,10 @@
             return true;
         }
 
+        if(sol[x][y] == 1){
+            return false;
+        }
+
         //write the optimization later above
 
         if(isSafe(maze, x, y) == true){
