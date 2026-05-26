@@ -50,7 +50,21 @@ boolean isSafe(int board[][], int x, int y)
 Queen problem */
 boolean solveNQUtil(int N, int r, int board[][])
 {
-    
+  if(r == N){
+    return true;
+  }  
+
+  for(int c = 0; c < N; c++){
+    if(isSafe(board, r, c)){
+      board[r][c] = 1;
+      if(solveNQUtil(N, r+1, board)){
+        return true;
+      }
+      board[r][c] = 0;
+      return false;
+    }
+  }
+  return false;
 }
 
 
