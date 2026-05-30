@@ -17,7 +17,6 @@ class MagicSquare{
     private boolean[] placeable;
     private int totalSquares;
     private int magicConstant;
-    private int magicSquaresFound;
 
     public MagicSquare(int N){
         //ensure n > 2
@@ -34,10 +33,9 @@ class MagicSquare{
         for(int i = 0; i < totalSquares; i++){
             placeable[i] = true;
         }
-        magicSquaresFound = 0;
     }
 
-    public boolean validSquare(){
+    private boolean validSquare(){
         //check each row
         for(int i = 0; i < square.length; i++){
             int test = 0;
@@ -94,24 +92,29 @@ class MagicSquare{
         return true;
     }
 
-    public void solve(int row, int column){
-        if(validSquare()){
-            System.out.println("Done!!");
-            for(int[] rows : square){
-                System.out.println(Arrays.toString(rows));
-            }
+    private void printSquare(){
+        System.out.println("Done!!");
+        for(int[] rows : square){
+            System.out.println(Arrays.toString(rows));
         }
+    }
 
+    public void solve(int row, int column){
+        //base case, rows are filled
         if(row == square.length){
-            magicSquaresFound++;
+            if(validSquare()){
+                printSquare();
+            }
             return;
         }
 
+        //try to place nums 1 - N^2 in square
         for(int i = 0;  i < totalSquares; i++){
             if(placeable[i]){
                 square[row][column] = i + 1;
                 placeable[i] = false;
 
+                //find next position
                 int nextColumn = column + 1;
                 int nextRow = row;
                 if(nextColumn == square.length){
@@ -119,8 +122,10 @@ class MagicSquare{
                     nextColumn = 0;
                 }
 
+                //backtrack
                 solve(nextRow, nextColumn);
 
+                //try next number
                 square[row][column] = 0;
                 placeable[i] = true;
             }
