@@ -1,24 +1,22 @@
 import java.util.*;
 
 public class Main {
-    public static final Scanner myScan = new Scanner(System.in);
-    public static void main(String[] args) {
-        int N = myScan.nextInt();
-        MagicSquare ms = new MagicSquare(N);
-
-        System.out.println("N = " + N);
-        ms.solve(0, 0);
-    }
-}
-
-class MagicSquare{
     //variable initializations
+    public static final Scanner myScan = new Scanner(System.in);
     private int[][] square;
     private boolean[] placeable;
     private int totalSquares;
     private int magicConstant;
 
-    public MagicSquare(int N){
+    public static void main(String[] args) {
+        int N = myScan.nextInt();
+        Main ms = new Main(N);
+
+        System.out.println("N = " + N);
+        ms.solve(0, 0);
+    }
+
+    public Main(int N){
         //ensure n > 2
         if(N < 2){
             System.out.println("N must be greater than 2");
@@ -99,7 +97,7 @@ class MagicSquare{
         }
     }
 
-    public void solve(int row, int column){
+    private void solve(int row, int column){
         //base case, rows are filled
         if(row == square.length){
             if(validSquare()){
