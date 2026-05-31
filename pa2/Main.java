@@ -62,6 +62,7 @@ public class Main {
 
         System.out.println("Looking for " + word);
 
+        //check every cell as a starting point for the given word
         for(int i = 0; i < M; i++){
             for(int j = 0; j < N; j++){
                 //start checking for word, print and return if successful
