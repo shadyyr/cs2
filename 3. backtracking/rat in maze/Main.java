@@ -90,6 +90,7 @@
         //               };
  
         N = maze.length;
+        
         rat.solveMaze(maze);
     }
 }
