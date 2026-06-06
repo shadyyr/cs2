@@ -117,20 +117,20 @@ public class Main {
             if(solveUtil(matrix, x-1, y, word, z+1, sol) == true){
                 return true;
             }
-            //move to top-right diagonal
-            if(solveUtil(matrix, x-1, y+1, word, z+1, sol) == true){
+            //move to bottom-right diagonal
+            if(solveUtil(matrix, x+1, y+1, word, z+1, sol) == true){
                 return true;
             }
-            //move to bottom-left diagonal
-            if(solveUtil(matrix, x+1, y-1, word, z+1, sol) == true){
+            //move to top-right diagonal
+            if(solveUtil(matrix, x-1, y+1, word, z+1, sol) == true){
                 return true;
             }
             //move to top-left diagonal
             if(solveUtil(matrix, x-1, y-1, word, z+1, sol) == true){
                 return true;
             }
-            //move to bottom-right diagonal
-            if(solveUtil(matrix, x+1, y+1, word, z+1, sol) == true){
+            //move to bottom-left diagonal
+            if(solveUtil(matrix, x+1, y-1, word, z+1, sol) == true){
                 return true;
             }
 
