@@ -33,18 +33,19 @@ public class SkipListSkeleton {
 	
 	// Returns a list of nodes at each level that are right before value.
 	public ArrayList<node> search(int value) {
+		//backlist arraylist and walker node variable initialization
 		ArrayList<node> BL = new ArrayList<node>();
-		node walker = levels.get(size - 1);
+		node walker = levels.get(size - 1); //start at highest level (S3)
 
+		//loop for as many levels as there are, starting from top level and going dowjn
 		for(int i = size - 1; i >= 0; i--){
-			while(walker.next.data < value){
-				walker = walker.next;
+			while(walker.next.data < value){ //find pos that is right before value, keep going til we find it
+				walker = walker.next; //update walker to new value
 			}
-
-			BL.add(walker);
+			BL.add(walker); //add walker variable to BL list
 
 			if(walker.down != null){
-				walker = walker.down;
+				walker = walker.down; // go to the bottom box if we can (aka as long as we're not in the bottom floor)
 			}
 		}
 
@@ -104,15 +105,44 @@ public class SkipListSkeleton {
 			i++;
 			curr = newn;
 
-			return true;
+			
 		}
 		
+		return true;
 	}
 	
 	// Deletes value from the list. Returns true if value was in the list and was deleted.
 	// Returns false if value wasn't in the list and takes no action.
 	public boolean delete(int value) {
-		
+		ArrayList<node> BL = search(value);
+		node walker = BL.get(0);
+
+		//no value found, return false
+		if(walker.next.data != value){
+			return false;
+		}
+
+		//value found
+		node toBeDeleted = walker.next;
+
+		//go to every box from the bottom line to the top til there is no more box for that value in any of the lines
+		while(toBeDeleted != null){
+			node left = toBeDeleted.prev;
+			node right = toBeDeleted.next;
+
+			left.next = right;
+			right.prev = left;
+
+			toBeDeleted = toBeDeleted.up; //increment to the top line
+		}
+
+		//trim levels, if theres a top level with only infinities, get rid of it
+		if(size > 1 && topLevelSize() == 2){
+			levels.remove(size - 1);
+			size--;
+		}
+
+		return true;
 		
 	}
 	
@@ -151,9 +181,9 @@ public class SkipListSkeleton {
 	
 	// For debugging.
 	public void printAllLevels() {
-		System.out.println(levels.size()+" and "+size);
-		for (int i=0; i<size; i++) {
-			System.out.print("Level "+i+": ");
+		System.out.println(levels.get(size) + " and " + size);
+		for(int i = 0; i < size; i++){
+			System.out.println("level " + i);
 			printLevel(i);
 		}
 		System.out.println("---------------------------");
@@ -161,10 +191,11 @@ public class SkipListSkeleton {
 	
 	// Prints level id. For debugging.
 	public void printLevel(int id) {
-		node cur = levels.get(id);
-		while (cur != null) {
-			System.out.print(cur.data+" ");
-			cur = cur.next;
+		node walker = levels.get(id);
+
+		while(walker != null){
+			System.out.print(walker.data + " ");
+			walker = walker.next;
 		}
 		System.out.println();
 	}
