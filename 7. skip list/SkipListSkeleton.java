@@ -33,26 +33,29 @@ public class SkipListSkeleton {
 	
 	// Returns a list of nodes at each level that are right before value.
 	public ArrayList<node> search(int value) {
-		//backlist arraylist and walker node variable initialization
 		ArrayList<node> BL = new ArrayList<node>();
-		node walker = levels.get(size - 1); //start at highest level (S3)
+		node walker = levels.get(size - 1);
 
-		//loop for as many levels as there are, starting from top level and going dowjn
+		//go through each level
 		for(int i = size - 1; i >= 0; i--){
-			while(walker.next.data < value){ //find pos that is right before value, keep going til we find it
-				walker = walker.next; //update walker to new value
+			//keep going til we're at the element before the value we're trying to find
+			while(walker.next.data > value){
+				walker = walker.next;
 			}
-			BL.add(walker); //add walker variable to BL list
 
+			//add element to our list
+			BL.add(walker);
+
+			//go to level below if it exists
 			if(walker.down != null){
-				walker = walker.down; // go to the bottom box if we can (aka as long as we're not in the bottom floor)
+				walker = walker.down;
 			}
 		}
 
+		//reverse list to make top level have n0, etc.
 		Collections.reverse(BL);
 
 		return BL;
-		
 	}
 	
   //****************************
@@ -61,89 +64,99 @@ public class SkipListSkeleton {
 	public boolean insert(int value) {
 		ArrayList<node> BL = search(value);
 
-		//return false is value is already in set
-		if(BL.get(0).next.data == value){
+		//if value already found, delete
+		if(levels.get(0).next.data == value){
 			return false;
 		}
-		
+
+		//initialize incremenents
 		node curr = null;
 		int i = 0;
 
+		//go through every level
 		while(i <= size){
+			//coinflip
 			int val = i == 0 ? 1 : rndObj.nextInt(2);
 
+			//coinflip failed
 			if(val == 0){
 				break;
 			}
 
+			//create element for value
 			node newn = new node(value, i);
 
+			//if not on zero-th level, adjust up and down points
 			if(i > 0){
 				curr.up = newn;
 				newn.down = curr;
 			}
 
+			//if coinflip succeeds on top level, create new top level
 			if(i == size){
-				node nextL = buildLevel(size);
-				levels.add(nextL);
+				node newLevel = buildLevel(i);
+				levels.add(newLevel);
 				connectLastLevel();
-				BL.add(nextL);
+				BL.add(newLevel);
 			}
 
-			node tmpLow = BL.get(i);
-			node tmpNext = tmpLow.next;
-			newn.prev = tmpLow;
-			newn.next = tmpLow.next;
-			tmpLow.next = newn;
-			tmpLow.prev = newn;
+			//connect left and right elements
+			node left = BL.get(i);
+			node right = left.next;
 
+			newn.prev = left;
+			newn.next = right;
+
+			left.next = newn;
+			right.prev = newn;
+
+			//update objects size and get out
 			if(i == size){
 				size++;
 				break;
 			}
 
+			//go to next level
 			i++;
 			curr = newn;
 
-			
+			return true;
 		}
-		
-		return true;
 	}
 	
 	// Deletes value from the list. Returns true if value was in the list and was deleted.
 	// Returns false if value wasn't in the list and takes no action.
 	public boolean delete(int value) {
 		ArrayList<node> BL = search(value);
-		node walker = BL.get(0);
+		node curr = BL.get(0);
 
-		//no value found, return false
-		if(walker.next.data != value){
+		//value not in list, so return false
+		if(curr.next.data != value){
 			return false;
 		}
 
-		//value found
-		node toBeDeleted = walker.next;
+		//element we will delete
+		node toBeDeleted = curr.next;
 
-		//go to every box from the bottom line to the top til there is no more box for that value in any of the lines
-		while(toBeDeleted != null){
+		while(toBeDeleted != null){	//making sure we still have this value in this level
+			//connect left and right
 			node left = toBeDeleted.prev;
 			node right = toBeDeleted.next;
 
 			left.next = right;
 			right.prev = left;
 
-			toBeDeleted = toBeDeleted.up; //increment to the top line
+			//increment to level above
+			toBeDeleted = toBeDeleted.up;
 		}
 
-		//trim levels, if theres a top level with only infinities, get rid of it
+		//trim skip list height
 		if(size > 1 && topLevelSize() == 2){
 			levels.remove(size - 1);
 			size--;
 		}
 
 		return true;
-		
 	}
 	
 	// Returns the number of items on the top level.
