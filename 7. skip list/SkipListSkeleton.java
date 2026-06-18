@@ -39,7 +39,7 @@ public class SkipListSkeleton {
 		//go through each level
 		for(int i = size - 1; i >= 0; i--){
 			//keep going til we're at the element before the value we're trying to find
-			while(walker.next.data > value){
+			while(walker.next.data < value){
 				walker = walker.next;
 			}
 
@@ -64,64 +64,53 @@ public class SkipListSkeleton {
 	public boolean insert(int value) {
 		ArrayList<node> BL = search(value);
 
-		//if value already found, delete
-		if(levels.get(0).next.data == value){
+		if(BL.get(0).next.data == value){
 			return false;
 		}
 
-		//initialize incremenents
 		node curr = null;
 		int i = 0;
 
-		//go through every level
 		while(i <= size){
-			//coinflip
 			int val = i == 0 ? 1 : rndObj.nextInt(2);
 
-			//coinflip failed
 			if(val == 0){
 				break;
 			}
 
-			//create element for value
 			node newn = new node(value, i);
 
-			//if not on zero-th level, adjust up and down points
 			if(i > 0){
-				curr.up = newn;
 				newn.down = curr;
+				curr.up = newn;
 			}
 
-			//if coinflip succeeds on top level, create new top level
 			if(i == size){
-				node newLevel = buildLevel(i);
-				levels.add(newLevel);
+				node newL = buildLevel(i);
 				connectLastLevel();
-				BL.add(newLevel);
+				BL.add(newL);
+				levels.add(newL);
 			}
 
-			//connect left and right elements
 			node left = BL.get(i);
 			node right = left.next;
+			left.next = newn;
+			right.prev = newn;
 
 			newn.prev = left;
 			newn.next = right;
 
-			left.next = newn;
-			right.prev = newn;
-
-			//update objects size and get out
 			if(i == size){
 				size++;
 				break;
 			}
 
-			//go to next level
 			i++;
 			curr = newn;
 
-			return true;
 		}
+
+		return true;
 	}
 	
 	// Deletes value from the list. Returns true if value was in the list and was deleted.
