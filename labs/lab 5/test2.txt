@@ -1,0 +1,100 @@
+
+Test size: 50000
+=======
+
+Skip list insertion took 60 ms.
+Skip list deletion took 74 ms.
+Skip list actions took 134 ms.
+tree set insertion took 32 ms.
+tree set deletion took 35 ms.
+tree set actions took 67 ms.
+
+Test size: 100000
+=======
+
+Skip list insertion took 146 ms.
+Skip list deletion took 85 ms.
+Skip list actions took 231 ms.
+tree set insertion took 49 ms.
+tree set deletion took 70 ms.
+tree set actions took 119 ms.
+
+Test size: 150000
+=======
+
+Skip list insertion took 221 ms.
+Skip list deletion took 276 ms.
+Skip list actions took 497 ms.
+tree set insertion took 76 ms.
+tree set deletion took 126 ms.
+tree set actions took 202 ms.
+
+Test size: 200000
+=======
+
+Skip list insertion took 289 ms.
+Skip list deletion took 422 ms.
+Skip list actions took 711 ms.
+tree set insertion took 143 ms.
+tree set deletion took 235 ms.
+tree set actions took 378 ms.
+
+Test size: 250000
+=======
+
+Skip list insertion took 451 ms.
+Skip list deletion took 574 ms.
+Skip list actions took 1025 ms.
+tree set insertion took 212 ms.
+tree set deletion took 265 ms.
+tree set actions took 477 ms.
+
+Test size: 300000
+=======
+
+Skip list insertion took 449 ms.
+Skip list deletion took 680 ms.
+Skip list actions took 1129 ms.
+tree set insertion took 297 ms.
+tree set deletion took 386 ms.
+tree set actions took 683 ms.
+
+Test size: 350000
+=======
+
+Skip list insertion took 608 ms.
+Skip list deletion took 543 ms.
+Skip list actions took 1151 ms.
+tree set insertion took 297 ms.
+tree set deletion took 425 ms.
+tree set actions took 722 ms.
+
+Test size: 400000
+=======
+
+Skip list insertion took 715 ms.
+Skip list deletion took 738 ms.
+Skip list actions took 1453 ms.
+tree set insertion took 352 ms.
+tree set deletion took 511 ms.
+tree set actions took 863 ms.
+
+Test size: 450000
+=======
+
+Skip list insertion took 963 ms.
+Skip list deletion took 918 ms.
+Skip list actions took 1881 ms.
+tree set insertion took 532 ms.
+tree set deletion took 622 ms.
+tree set actions took 1154 ms.
+
+Test size: 500000
+=======
+
+Skip list insertion took 971 ms.
+Skip list deletion took 903 ms.
+Skip list actions took 1874 ms.
+tree set insertion took 403 ms.
+tree set deletion took 626 ms.
+tree set actions took 1029 ms.
