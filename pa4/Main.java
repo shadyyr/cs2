@@ -10,9 +10,9 @@ public class Main{
     public static int r = myScan.nextInt(); //collect num of rows in grid
     public static int c = myScan.nextInt(); //collect num of columns in grid
     public static char[][] board; //create 2d board
-    public static HashMap<Character, ArrayList<Integer>> letters = new HashMap<Character, ArrayList<Integer>>(); //stores all letters found in board and num of instances
+    public static HashMap<Character, ArrayList<Integer>> letters = new HashMap<Character, ArrayList<Integer>>(); //stores all letters found in board and its idxs
 
-    //all 4 possible move offets (up, down, left, right)
+    //all 4 possible move offsets (up, down, left, right)
     public static final int[] DX = {-1, 1, 0, 0};
     public static final int[] DY = {0, 0, -1, 1};
 
@@ -22,7 +22,7 @@ public class Main{
     //'capital letter' == teleportation square, can be multiple like A, B, etc.
     
     public static void main(String[] args) {
-        //initialize board dimentions, fill board, check for letters
+        //initialize board dimensions, fill board, check for letters
         board = new char[r][c];
         for(int i = 0; i < r; i++){
             board[i] = myScan.next().toCharArray();
@@ -55,8 +55,8 @@ public class Main{
         LinkedList<Integer> q = new LinkedList<Integer>();
         q.offer(s);
 
-        //create tracker variable for letters
-        HashSet<Character> teleport = new HashSet<Character>();
+        //letters we already teleported to
+        HashSet<Character> usedLetters = new HashSet<Character>();
 
         //create dist[] array, fill with -1 (unvisited)
         int[] dist = new int[r * c];
@@ -79,15 +79,15 @@ public class Main{
             int y = cur % c;
             char ch = board[x][y];
 
-            //ch is uppercase letter and not expanded? then iterate that set and act like each idx is a neighbor
-            if(Character.isUpperCase(ch) && !teleport.contains(ch)){
+            //ch is uppercase letter and not seen yet? then iterate that set and act like each idx is a neighbor
+            if(Character.isUpperCase(ch) && !usedLetters.contains(ch)){
                 for(int j : letters.get(ch)){
                     if(dist[j] == -1){
                         dist[j] = dist[cur] + 1;
                         q.offer(j);
                     }
                 }
-                teleport.add(ch);
+                usedLetters.add(ch);
             }
 
             //try to move
