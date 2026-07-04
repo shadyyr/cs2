@@ -10,7 +10,7 @@ public class Main{
     public static int r = myScan.nextInt(); //collect num of rows in grid
     public static int c = myScan.nextInt(); //collect num of columns in grid
     public static char[][] board; //create 2d board
-    public static HashMap<Character, ArrayList<Integer>> letters = new HashMap<Character, ArrayList<Integer>>(); //stores all ins
+    public static HashMap<Character, ArrayList<Integer>> letters = new HashMap<Character, ArrayList<Integer>>(); //stores all letters found in board and num of instances
 
     //all 4 possible move offets (up, down, left, right)
     public static final int[] DX = {-1, 1, 0, 0};
@@ -22,10 +22,11 @@ public class Main{
     //'capital letter' == teleportation square, can be multiple like A, B, etc.
     
     public static void main(String[] args) {
-        //initialize board dimentions and fill board
+        //initialize board dimentions, fill board, check for letters
         board = new char[r][c];
         for(int i = 0; i < r; i++){
             board[i] = myScan.next().toCharArray();
+
             //check for any letters, add to our hashmap
             for(int j = 0; j < c; j++){
                 char ch = board[i][j];
@@ -78,7 +79,7 @@ public class Main{
             int y = cur % c;
             char ch = board[x][y];
 
-            //ch is uppercase and not expanded? then iterate that set and act like each idx is a neighbor
+            //ch is uppercase letter and not expanded? then iterate that set and act like each idx is a neighbor
             if(Character.isUpperCase(ch) && !teleport.contains(ch)){
                 for(int j : letters.get(ch)){
                     if(dist[j] == -1){
@@ -110,6 +111,7 @@ public class Main{
                     continue;
                 }
 
+                //adjust dist[] and enqueue
                 dist[nX * c + nY] = dist[cur] + 1;
                 q.offer(nX * c + nY);
             }
@@ -119,15 +121,17 @@ public class Main{
         return -1;
     }
 
+    //function to easily check if we're still in bounds of board
     public static boolean inbounds(int x, int y){
         return x >= 0 && x < r && y >=0 && y < c;
     }
 
+    //function to find a specific letter, in our case, used to find '*' and '$'
     public static int find(char ch){
         for(int i = 0; i < r; i++){
             for(int j = 0; j < c; j++){
                 if(board[i][j] == ch){
-                    return i * c + j; //formula to find index
+                    return i * c + j; //formula to find idx
                 }
             }
         }
