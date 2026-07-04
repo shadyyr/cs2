@@ -10,6 +10,7 @@ public class Main{
     public static int r = myScan.nextInt(); //collect num of rows in grid
     public static int c = myScan.nextInt(); //collect num of columns in grid
     public static char[][] board; //create 2d board
+    public static HashMap<Character, ArrayList<Integer>> letters = new HashMap<Character, ArrayList<Integer>>(); //stores all ins
 
     //all 4 possible move offets (up, down, left, right)
     public static final int[] DX = {-1, 1, 0, 0};
@@ -25,6 +26,14 @@ public class Main{
         board = new char[r][c];
         for(int i = 0; i < r; i++){
             board[i] = myScan.next().toCharArray();
+            //check for any letters, add to our hashmap
+            for(int j = 0; j < c; j++){
+                char ch = board[i][j];
+                if(Character.isUpperCase(ch)){
+                    letters.putIfAbsent(ch, new ArrayList<Integer>());
+                    letters.get(ch).add(i * c + j);
+                }
+            }
         }
 
         int s = find('*'); //find starting position
@@ -45,6 +54,9 @@ public class Main{
         LinkedList<Integer> q = new LinkedList<Integer>();
         q.offer(s);
 
+        //create tracker variable for letters
+        HashSet<Character> teleport = new HashSet<Character>();
+
         //create dist[] array, fill with -1 (unvisited)
         int[] dist = new int[r * c];
         Arrays.fill(dist, -1);
@@ -60,11 +72,28 @@ public class Main{
                 return dist[e];
             }
 
+            //check for any teleportation squares
+            //compute row and column
+            int x = cur / c;
+            int y = cur % c;
+            char ch = board[x][y];
+
+            //ch is uppercase and not expanded? then iterate that set and act like each idx is a neighbor
+            if(Character.isUpperCase(ch) && !teleport.contains(ch)){
+                for(int j : letters.get(ch)){
+                    if(dist[j] == -1){
+                        dist[j] = dist[cur] + 1;
+                        q.offer(j);
+                    }
+                }
+                teleport.add(ch);
+            }
+
             //try to move
             for(int i = 0; i < DX.length; i++){
                 //compute new row and column
-                int nX = cur / c + DX[i];
-                int nY = cur % c + DY[i];
+                int nX = x + DX[i];
+                int nY = y + DY[i];
 
                 //skip if out of bounds
                 if(!inbounds(nX, nY)){
