@@ -13,6 +13,50 @@ public class Main{
     public static void main(String[] args) {
         
     }
+
+    public static long[] dijkstra(Graph graph, int source, int n){
+        //create min-heap, push source node having distance 0
+        PriorityQueue<Node> minHeap = new PriorityQueue<>(Comparator.comparingLong(node -> node.weight));
+        minHeap.add(new Node(source, 0));
+
+        //initial dist from source to 'v' as infinity
+        long[] dist = new long[n + 1];
+        Arrays.fill(dist, Long.MAX_VALUE);
+        
+        //dist from source to itself = 0
+        dist[source] = 0;
+
+        //boolean array, track verticies where min dist is already found
+        boolean[] done = new boolean[n + 1];
+    
+        //run til min-heap is empty
+        while(!minHeap.isEmpty()){
+            //remove + return best vertex
+            Node node = minHeap.poll();
+
+            //get vertex num
+            int u = node.vertex;
+
+            if(done[u]){
+                continue;
+            }
+            done[u] = true;
+
+            //do for each neighbor 'v' of 'u'
+            for(Edge edge : graph.adjList.get(u)){
+                int v = edge.dest;
+                int weight = edge.weight;
+
+                //relaxtation step
+                if(!done[v] && dist[u] + weight < dist[v]){
+                    dist[v] = dist[u] + weight;
+                    minHeap.add(new Node(v, dist[v]));
+                }
+            }
+        }
+        
+        return dist;
+    }
 }
 
 //stores graph edges
@@ -29,10 +73,11 @@ class Edge{
 
 //stores heap node
 class Node{
-    int vertex, weight;
+    int vertex;
+    long weight;
 
     //constructor
-    public Node(int vertex, int weight){
+    public Node(int vertex, long weight){
         this.vertex = vertex;
         this.weight = weight;
     }
@@ -46,7 +91,7 @@ class Graph{
     //constructor
     Graph(List<Edge> edges, int n){
         adjList = new ArrayList<>();
-        for(int i = 0; i < n; i++){
+        for(int i = 0; i <= n; i++){
             adjList.add(new ArrayList<>());
         }
 
