@@ -8,10 +8,84 @@ public class Main{
     public static int C = myScan.nextInt(); //num of cities
     public static int R = myScan.nextInt(); //num of rows
     public static int S = myScan.nextInt(); //city num that represents the capital
-    public static int L; //distance from capital to treasurer location
+    public static long L; //distance from capital to treasurer location
     
     public static void main(String[] args) {
-        
+        //list to store all edges (note: bidirectional)
+        List<Edge> edges = new ArrayList<>();
+
+        //arrays that hold roads endpoints and weights
+        int[] edgeSource = new int[R];
+        int[] edgeDest = new int[R];
+        int[] edgeWeight = new int[R];
+
+        //read R roads
+        for(int i = 0; i < R; i++){
+            int source = myScan.nextInt();
+            int dest = myScan.nextInt();
+            int weight = myScan.nextInt();
+
+            edgeSource[i] = source;
+            edgeDest[i] = dest;
+            edgeWeight[i] = weight;
+
+            //add both directions to edge list
+            edges.add(new Edge(source, dest, weight));
+            edges.add(new Edge(dest, source, weight));
+        }
+
+        //read L
+        L = myScan.nextLong();
+
+        //build graph, run dijkstra from capital
+        Graph graph = new Graph(edges, C);
+        long[] dist = dijkstra(graph, S, C);
+
+        //count treasures located at cities
+        long cityTreasure = 0;
+        for(int i = 1; i <= C; i++){
+            if(dist[i] == L){
+                cityTreasure++;
+            }
+        }
+
+        //count treasures found along road
+        long roadTreasure = 0;
+        for(int i = 0; i < R; i++){
+            long dist1 = dist[edgeSource[i]];
+            long dist2 = dist[edgeDest[i]];
+            long weight = edgeWeight[i];
+            long sum = dist1 + dist2 + weight;
+
+            //L is farther than any point edge can go to, no treasure
+            if(L * 2 > sum){
+                continue;
+            }
+            //L exactly on peak, one treasure
+            else if(L * 2 == sum){
+                long peak = L - dist1;
+                if(peak > 0 && peak < weight){
+                    roadTreasure++;
+                }
+            }
+            //L less than peak, two potential treasure spots
+            else{
+                long d1 = L - dist1;
+                long d2 = L - dist2;
+
+                //treasure closer to source
+                if(d1 > 0 && d1 < weight){
+                    roadTreasure++;
+                }
+                //treasure closer to dest
+                if(d2 > 0 && d2 < weight){
+                    roadTreasure++;
+                }
+            }
+        }
+
+        //print num of treasures
+        System.out.println(cityTreasure + " " + roadTreasure);
     }
 
     public static long[] dijkstra(Graph graph, int source, int n){
@@ -37,6 +111,7 @@ public class Main{
             //get vertex num
             int u = node.vertex;
 
+            //skip if vertex already finalized
             if(done[u]){
                 continue;
             }
