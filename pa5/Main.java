@@ -8,7 +8,7 @@ public class Main{
     public static int C = myScan.nextInt(); //num of cities
     public static int R = myScan.nextInt(); //num of rows
     public static int S = myScan.nextInt(); //city num that represents the capital
-    public static long L; //distance from capital to treasurer location
+    public static long L; //distance from capital to treasure location
     
     public static void main(String[] args) {
         //list to store all edges (bidirectional)
