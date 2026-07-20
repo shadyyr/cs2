@@ -85,7 +85,8 @@ public class Main{
         }
 
         //print num of treasures
-        System.out.println(cityTreasure + " " + roadTreasure);
+        System.out.println("In city: " + cityTreasure);
+        System.out.println("On the road: " + roadTreasure);
     }
 
     public static long[] dijkstra(Graph graph, int source, int n){
