@@ -11,10 +11,10 @@ public class Main{
     public static long L; //distance from capital to treasurer location
     
     public static void main(String[] args) {
-        //list to store all edges (note: bidirectional)
+        //list to store all edges (bidirectional)
         List<Edge> edges = new ArrayList<>();
 
-        //arrays that hold roads endpoints and weights
+        //arrays that hold road endpoints and weights
         int[] edgeSource = new int[R];
         int[] edgeDest = new int[R];
         int[] edgeWeight = new int[R];
