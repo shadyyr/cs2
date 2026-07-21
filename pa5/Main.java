@@ -14,24 +14,24 @@ public class Main{
         //list to store all edges (bidirectional)
         List<Edge> edges = new ArrayList<>();
 
-        //arrays that hold road endpoints and weights
-        int[] edgeSource = new int[R];
-        int[] edgeDest = new int[R];
-        int[] edgeWeight = new int[R];
+        //arrays that hold road endpoints (v, u) and weights (w)
+        int[] edge_v = new int[R];
+        int[] edge_u = new int[R];
+        int[] edge_w = new int[R];
 
         //read R roads
         for(int i = 0; i < R; i++){
-            int source = myScan.nextInt();
-            int dest = myScan.nextInt();
-            int weight = myScan.nextInt();
+            int v = myScan.nextInt();
+            int u = myScan.nextInt();
+            int w = myScan.nextInt();
 
-            edgeSource[i] = source;
-            edgeDest[i] = dest;
-            edgeWeight[i] = weight;
+            edge_v[i] = v;
+            edge_u[i] = u;
+            edge_w[i] = w;
 
             //add both directions to edge list
-            edges.add(new Edge(source, dest, weight));
-            edges.add(new Edge(dest, source, weight));
+            edges.add(new Edge(v, u, w));
+            edges.add(new Edge(u, v, w));
         }
 
         //read L
@@ -52,10 +52,10 @@ public class Main{
         //count treasures found along road
         long roadTreasure = 0;
         for(int i = 0; i < R; i++){
-            long dist1 = dist[edgeSource[i]];
-            long dist2 = dist[edgeDest[i]];
-            long weight = edgeWeight[i];
-            long sum = dist1 + dist2 + weight;
+            long dist_v = dist[edge_v[i]];
+            long dist_u = dist[edge_u[i]];
+            long w = edge_w[i];
+            long sum = dist_u + dist_v + w;
 
             //L is farther than any point edge can go to, no treasure
             if(L * 2 > sum){
@@ -63,22 +63,22 @@ public class Main{
             }
             //L exactly on peak, one treasure
             else if(L * 2 == sum){
-                long peak = L - dist1;
-                if(peak > 0 && peak < weight){
+                long peak = L - dist_v;
+                if(peak > 0 && peak < w){
                     roadTreasure++;
                 }
             }
             //L less than peak, two potential treasure spots
             else{
-                long d1 = L - dist1;
-                long d2 = L - dist2;
+                long d1 = L - dist_v;
+                long d2 = L - dist_u;
 
                 //treasure closer to source
-                if(d1 > 0 && d1 < weight){
+                if(d1 > 0 && d1 < w){
                     roadTreasure++;
                 }
                 //treasure closer to dest
-                if(d2 > 0 && d2 < weight){
+                if(d2 > 0 && d2 < w){
                     roadTreasure++;
                 }
             }
