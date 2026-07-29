@@ -15,5 +15,20 @@ public class Main{
             }
         }
 
+        //dp[r][i] = best total ending in row r at student i or earlier
+        long[][] dp = new long[2][n];
+
+        //when only 0th student available
+        dp[0][0] = p[0][0];
+        dp[1][0] = p[1][0];
+
+        //skip student i or take and add to best group ending in other row
+        for(int i = 1; i < n; i++){
+            dp[0][i] = Math.max(dp[0][i-1], p[0][i] + dp[1][i-1]);
+            dp[1][i] = Math.max(dp[1][i-1], p[1][i] + dp[0][i-1]);
+        }
+
+        //best group ends at either row at last student
+        System.out.println(Math.max(dp[0][n-1], dp[1][n-1]));
     }
 }
